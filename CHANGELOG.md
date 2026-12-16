@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 — 2026-12-16
+
+- Fixed a ShellCheck warning in `apply.sh` (`ensure_panel`). Nothing changes in how the script works.
+
 ## 1.0.0 — 2026-12-16
 
 First public version. Built from the desktop config that has run on MX Linux 25.3 (Debian 13, Xfce 4.20) since 2026-11-05.

@@ -70,7 +70,7 @@ Presets and colours:
 <a id="en-packages"></a>
 ## 📦 Packages
 
-Tested on **MX Linux 25.3 (Debian 13, Xfce 4.20, X11)**. The list is in [`packages.txt`](packages.txt); `./apply.sh check` tells you what is missing.
+The configs come from a working desktop with **MX Linux 25.3 (Debian 13, Xfce 4.20, X11)**. `apply.sh` itself is tested only in CI with stub tools, not on a live system yet. The package list is in [`packages.txt`](packages.txt); `./apply.sh check` tells you what is missing.
 
 | Package | Why |
 |---|---|
@@ -84,7 +84,7 @@ Tested on **MX Linux 25.3 (Debian 13, Xfce 4.20, X11)**. The list is in [`packag
 | `fonts-ubuntu`, `fonts-font-awesome`, `papirus-icon-theme` | fonts and icons |
 | `git`, `sassc`, `gtk2-engines-murrine` | only to build the GTK theme |
 
-Other Debian-family systems with Xfce (Debian, Xubuntu) should work the same, but only MX 25.3 was tested.
+Other Debian-family systems with Xfce (Debian, Xubuntu) should work the same, but nobody has checked it.
 
 <a id="en-install"></a>
 ## 🚀 Install
@@ -224,7 +224,7 @@ MIT, see [LICENSE](LICENSE). The GTK theme, Papirus icons and the VS Code theme 
 <a id="ru-packages"></a>
 ## 📦 Пакеты
 
-Проверено на **MX Linux 25.3 (Debian 13, Xfce 4.20, X11)**. Список лежит в [`packages.txt`](packages.txt); `./apply.sh check` покажет, чего не хватает.
+Настройки взяты с рабочего компьютера на **MX Linux 25.3 (Debian 13, Xfce 4.20, X11)**. Сам `apply.sh` проверен только автотестами с заглушками, на живой системе его ещё не запускали. Список пакетов лежит в [`packages.txt`](packages.txt); `./apply.sh check` покажет, чего не хватает.
 
 | Пакет | Зачем |
 |---|---|
@@ -238,7 +238,7 @@ MIT, see [LICENSE](LICENSE). The GTK theme, Papirus icons and the VS Code theme 
 | `fonts-ubuntu`, `fonts-font-awesome`, `papirus-icon-theme` | шрифты и иконки |
 | `git`, `sassc`, `gtk2-engines-murrine` | только чтобы собрать тему GTK |
 
-Другие системы семейства Debian с Xfce (Debian, Xubuntu) должны работать так же, но проверялась только MX 25.3.
+Другие системы семейства Debian с Xfce (Debian, Xubuntu) должны работать так же, но это никто не проверял.
 
 <a id="ru-install"></a>
 ## 🚀 Установка
