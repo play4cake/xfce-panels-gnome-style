@@ -143,7 +143,7 @@ start_detached() { setsid -f "$@" >/dev/null 2>&1 < /dev/null; }
 
 ensure_panel() {
   [ "$DRY_RUN" = 1 ] && return 0
-  local i; for i in 1 2 3 4 5 6; do panel_running && return 0; sleep 1; done
+  local _; for _ in 1 2 3 4 5 6; do panel_running && return 0; sleep 1; done
   start_detached xfce4-panel; sleep 2
   panel_running && ok "xfce4-panel started" || warn "xfce4-panel is not running - start it from the session"
 }
