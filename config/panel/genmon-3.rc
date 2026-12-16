@@ -1,0 +1,6 @@
+Command=@GPANEL@/vitals.sh
+UseLabel=0
+Text=
+UpdatePeriod=2000
+Font=Ubuntu Medium 11
+

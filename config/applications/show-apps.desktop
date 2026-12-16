@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Показать приложения
+Name[en]=Show Applications
+Exec=@GPANEL@/apps.sh
+Icon=view-app-grid-symbolic
+NoDisplay=true

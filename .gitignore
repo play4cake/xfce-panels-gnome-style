@@ -1,0 +1,17 @@
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+# python
+__pycache__/
+*.pyc
+# leftovers
+*.bak
+*.old
+*.save
+*~
+*.sw?
+*.tmp
+# your own presets with private launchers: keep them out of git
+presets/local-*/

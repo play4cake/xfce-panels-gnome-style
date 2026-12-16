@@ -1,0 +1,6 @@
+Command=@GPANEL@/spacer.sh
+UseLabel=0
+Text=
+UpdatePeriod=3600000
+Font=Ubuntu Medium 11
+

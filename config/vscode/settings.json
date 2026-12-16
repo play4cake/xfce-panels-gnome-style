@@ -1,0 +1,21 @@
+{
+    // 2026-11-05: Tokyo Night (Night) + orange accent #ff9e64 to match the desktop wallpaper
+    "workbench.colorTheme": "Tokyo Night",
+    "workbench.colorCustomizations": {
+        "[Tokyo Night]": {
+            "focusBorder": "#ff9e6480",
+            "activityBar.activeBorder": "#ff9e64",
+            "activityBarBadge.background": "#ff9e64",
+            "activityBarBadge.foreground": "#1a1b26",
+            "tab.activeBorder": "#ff9e64",
+            "progressBar.background": "#ff9e64",
+            "button.background": "#ff9e64",
+            "button.foreground": "#1a1b26",
+            "button.hoverBackground": "#e0af68",
+            "statusBarItem.remoteBackground": "#ff9e64",
+            "statusBarItem.remoteForeground": "#1a1b26",
+            "editorCursor.foreground": "#ff9e64",
+            "terminalCursor.foreground": "#ff9e64"
+        }
+    }
+}

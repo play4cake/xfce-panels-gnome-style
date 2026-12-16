@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Test stub: remembers the profile that was loaded.
+case $1 in
+  save) : > "$2" ;;
+  load) cp "$2" "$STUB_DIR/loaded-profile.tar.bz2"; echo load >> "$STUB_DIR/panel.log" ;;
+esac
+exit 0

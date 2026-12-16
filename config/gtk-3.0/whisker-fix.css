@@ -1,0 +1,4 @@
+/* Tokyonight draws the Whisker menu as a rounded card with a 6px margin on a transparent
+   window -> dark fringe / "ghost" behind the menu on NVIDIA + xfwm4. Solid flat box instead. */
+window#whiskermenu-window { background-color: #292e42; border-radius: 0; }
+window#whiskermenu-window > frame > border { margin: 0; border-radius: 0; box-shadow: none; }
