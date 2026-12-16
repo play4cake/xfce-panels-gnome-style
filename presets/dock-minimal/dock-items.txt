@@ -1,0 +1,5 @@
+thunar.dockitem
+firefox.dockitem
+xfce4-terminal.dockitem
+xfce4-taskmanager.dockitem
+show-apps.dockitem

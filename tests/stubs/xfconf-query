@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Test stub: xfconf stored as files in $STUB_DIR/xfconf/<channel>/<property>.
+ch="" pr="" val="" rm=0 have_s=0
+while [ $# -gt 0 ]; do
+  case $1 in -c) ch=$2; shift ;; -p) pr=$2; shift ;; -s) val=$2; have_s=1; shift ;; -r) rm=1 ;; -n) ;; -t) shift ;; esac
+  shift
+done
+f="$STUB_DIR/xfconf/$ch$pr"
+if [ "$rm" = 1 ]; then rm -f "$f"; exit 0; fi
+if [ "$have_s" = 1 ]; then mkdir -p "$(dirname "$f")"; printf '%s\n' "$val" > "$f"; exit 0; fi
+[ -f "$f" ] && cat "$f" || exit 1

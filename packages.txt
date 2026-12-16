@@ -1,0 +1,28 @@
+# Packages for xfce-panels-gnome-style. Tested on MX Linux 25.3 (Debian 13, Xfce 4.20, X11).
+# Format: required|theme|optional  <apt package>  # what it is for
+#   required = needed by the panel, dock and terminal configs
+#   theme    = only to build the GTK theme (install-deps.sh installs them unless --no-theme)
+# `./apply.sh check` reads this file; `sudo ./install-deps.sh` installs it.
+required xfce4-panel                 # the panel itself (comes with Xfce)
+required xfce4-panel-profiles        # loads the panel layout
+required xfce4-genmon-plugin         # the script-driven panel items (vitals, network, uptime, ...)
+required xfce4-weather-plugin        # weather icon and the cache the weather text is read from
+required xfce4-whiskermenu-plugin    # the grid-icon application menu
+required xfce4-pulseaudio-plugin     # volume icon
+required xfce4-notifyd               # notification plugin
+required xfce4-xkb-plugin            # keyboard layout indicator
+required xfce4-taskmanager           # opens when you click the vitals
+required xfce4-terminal              # terminal colours
+required plank                       # the dock
+required xdotool                     # workspaces pill, "Show Applications", screen size
+required dconf-cli                   # Plank settings
+required python3                     # weather text, VS Code merge
+required python3-gi                  # weather text: measures the label width
+required gir1.2-pango-1.0            # weather text: Pango bindings
+required fonts-ubuntu                # panel font (Ubuntu, Ubuntu Mono)
+required fonts-font-awesome          # icons in the vitals
+required papirus-icon-theme          # Papirus-Dark icons
+theme    git                         # to fetch the GTK theme sources
+theme    sassc                       # to build the GTK theme
+theme    gtk2-engines-murrine        # GTK2 engine for the theme
+optional nvidia-smi                 # GPU load and temperature in the vitals (the vitals work without it; package name differs per driver)

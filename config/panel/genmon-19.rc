@@ -1,0 +1,6 @@
+Command=@GPANEL@/weather.sh
+UseLabel=0
+Text=
+UpdatePeriod=300000
+Font=Ubuntu Bold 11
+

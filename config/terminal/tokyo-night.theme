@@ -1,0 +1,12 @@
+# 2026-11-05: Tokyo Night (Night) + orange accent #ff9e64, matches wallpaper echo-grid
+[Scheme]
+Name=Tokyo Night Night
+ColorForeground=#c0caf5
+ColorBackground=#1a1b26
+ColorCursor=#ff9e64
+ColorCursorUseDefault=FALSE
+ColorSelectionBackground=#283457
+ColorSelectionUseDefault=FALSE
+ColorBoldUseDefault=TRUE
+TabActivityColor=#ff9e64
+ColorPalette=#15161e;#f7768e;#9ece6a;#e0af68;#7aa2f7;#bb9af7;#7dcfff;#a9b1d6;#414868;#f7768e;#9ece6a;#e0af68;#7aa2f7;#bb9af7;#7dcfff;#c0caf5
