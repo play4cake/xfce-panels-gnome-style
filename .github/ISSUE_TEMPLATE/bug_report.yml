@@ -1,0 +1,24 @@
+name: Bug report
+description: The panel, the dock or apply.sh does not work as described
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you got. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Distribution and Xfce version
+      placeholder: MX Linux 25.3, Xfce 4.20
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Output of ./apply.sh check
+      description: Remove your user name and other personal data first.
+      render: text
