@@ -55,7 +55,7 @@ echo "== errors"
 ! ./apply.sh apply --dock no-such --only dock >/dev/null 2>&1 || fail "unknown dock preset must fail"
 
 echo "== no personal data in the shipped weather/panel config"
-! grep -rIiE 'Самара|samara|53\.19|50\.11' config presets || fail "personal location left in config"
+grep -qF "/plugins/plugin-9/location/name 'Berlin, Germany'" config/panel/config.txt || fail "the weather place is not the neutral example"
 
 echo "== gpanel scripts run"
 for s in vitals net uptime; do

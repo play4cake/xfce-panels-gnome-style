@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- README: pictures of the panel scripts, of how `apply.sh` works and of the terminal output, local badges. No code changes.
+
 ## 1.0.1 — 2026-12-16
 
 - Fixed a ShellCheck warning in `apply.sh` (`ensure_panel`). Nothing changes in how the script works.

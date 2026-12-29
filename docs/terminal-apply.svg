@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="642" viewBox="0 0 980 642">
+  <!-- Animated terminal: messages from apply.sh on a 2560 px wide screen with all packages, an example and not a recording; the home folder is shortened to ~. With prefers-reduced-motion everything is shown at once -->
+  <style>
+    .s { animation-duration: 16s; animation-timing-function: steps(1, end); animation-iteration-count: infinite; animation-fill-mode: both; }
+    .s1 { animation-name: k1; } @keyframes k1 { 0% { opacity: 0; } 3% { opacity: 1; } 97% { opacity: 0; } }
+    .s2 { animation-name: k2; } @keyframes k2 { 0% { opacity: 0; } 7% { opacity: 1; } 97% { opacity: 0; } }
+    .s3 { animation-name: k3; } @keyframes k3 { 0% { opacity: 0; } 12% { opacity: 1; } 97% { opacity: 0; } }
+    .s4 { animation-name: k4; } @keyframes k4 { 0% { opacity: 0; } 20% { opacity: 1; } 97% { opacity: 0; } }
+    .s5 { animation-name: k5; } @keyframes k5 { 0% { opacity: 0; } 27% { opacity: 1; } 97% { opacity: 0; } }
+    .s6 { animation-name: k6; } @keyframes k6 { 0% { opacity: 0; } 32% { opacity: 1; } 97% { opacity: 0; } }
+    .s7 { animation-name: k7; } @keyframes k7 { 0% { opacity: 0; } 38% { opacity: 1; } 97% { opacity: 0; } }
+    .s8 { animation-name: k8; } @keyframes k8 { 0% { opacity: 0; } 43% { opacity: 1; } 97% { opacity: 0; } }
+    .s9 { animation-name: k9; } @keyframes k9 { 0% { opacity: 0; } 60% { opacity: 1; } 97% { opacity: 0; } }
+    .s10 { animation-name: k10; } @keyframes k10 { 0% { opacity: 0; } 66% { opacity: 1; } 97% { opacity: 0; } }
+    .s11 { animation-name: k11; } @keyframes k11 { 0% { opacity: 0; } 90% { opacity: 1; } 97% { opacity: 0; } }
+    .blink { animation: blink 1s steps(1, end) infinite; }
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .s, .blink { animation: none !important; opacity: 1 !important; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1428"/><stop offset="1" stop-color="#101b36"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24283b"/><stop offset="1" stop-color="#1f2335"/></linearGradient>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.5"/></filter>
+  </defs>
+  <rect width="980" height="642" rx="16" fill="url(#bg)"/>
+  <rect x="12" y="12" width="956" height="618" rx="12" fill="#1a1b26" stroke="#3b4261" filter="url(#sh)"/>
+  <path d="M12 24 A12 12 0 0 1 24 12 H956 A12 12 0 0 1 968 24 V46 H12 Z" fill="url(#bar)"/>
+  <circle cx="34" cy="29" r="6" fill="#f7768e"/><circle cx="54" cy="29" r="6" fill="#ff9e64"/><circle cx="74" cy="29" r="6" fill="#9ece6a"/>
+  <text x="490" y="34" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="13" fill="#a9b1d6" text-anchor="middle">desktop — xfce-panels-gnome-style: apply and check</text>
+  <g font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" font-size="13" fill="#c0caf5">
+    <g class="s s1">
+      <text x="26" y="74" xml:space="preserve"><tspan fill="#9ece6a">$ </tspan>./apply.sh apply</text>
+    </g>
+    <g class="s s2">
+      <text x="26" y="93" xml:space="preserve"><tspan fill="#7aa2f7">==&gt; </tspan><tspan fill="#ffffff">xfce-panels-gnome-style: apply for user (~)</tspan></text>
+      <text x="26" y="112" xml:space="preserve"><tspan fill="#7aa2f7">==&gt; </tspan><tspan fill="#ffffff">module: gpanel</tspan></text>
+      <text x="26" y="131" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> genmon scripts -&gt; ~/.local/bin/gpanel</text>
+    </g>
+    <g class="s s3">
+      <text x="26" y="150" xml:space="preserve"><tspan fill="#7aa2f7">==&gt; </tspan><tspan fill="#ffffff">module: panel</tspan></text>
+      <text x="26" y="169" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> genmon scripts -&gt; ~/.local/bin/gpanel</text>
+      <text x="26" y="188" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> previous panel saved to ~/.local/state/xfce-panels-gnome-style/panel-previous.tar.bz2</text>
+      <text x="26" y="207" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> panel layout loaded (centre x=1280)</text>
+    </g>
+    <g class="s s4">
+      <text x="26" y="226" xml:space="preserve"><tspan fill="#7aa2f7">==&gt; </tspan><tspan fill="#ffffff">module: dock</tspan></text>
+      <text x="26" y="245" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> Plank theme Ubuntu-Dock, launchers (preset: dock-minimal), Show Applications</text>
+      <text x="26" y="264" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> plank restarted</text>
+    </g>
+    <g class="s s5">
+      <text x="26" y="283" xml:space="preserve"><tspan fill="#7aa2f7">==&gt; </tspan><tspan fill="#ffffff">module: terminal</tspan></text>
+      <text x="26" y="302" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> xfce4-terminal colours (open windows update live)</text>
+    </g>
+    <g class="s s6">
+      <text x="26" y="321" xml:space="preserve"><tspan fill="#7aa2f7">==&gt; </tspan><tspan fill="#ffffff">module: theme</tspan></text>
+      <text x="26" y="340" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> xsettings + xfwm4 -&gt; Tokyonight-Orange-Dark</text>
+      <text x="26" y="359" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> gtk-4.0 links -&gt; Tokyonight-Orange-Dark</text>
+      <text x="26" y="378" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> Whisker CSS fix in ~/.config/gtk-3.0/gtk.css (restart the panel to see it)</text>
+    </g>
+    <g class="s s7">
+      <text x="26" y="397" xml:space="preserve"><tspan fill="#7aa2f7">==&gt; </tspan><tspan fill="#ffffff">module: vscode</tspan></text>
+      <text x="26" y="416" xml:space="preserve">    <tspan fill="#e0af68">warn</tspan> VS Code settings folder not found - skipped</text>
+    </g>
+    <g class="s s8">
+      <text x="26" y="435" xml:space="preserve"><tspan fill="#7aa2f7">==&gt; </tspan><tspan fill="#ffffff">done (19 file(s) written). Undo: ./apply.sh restore</tspan></text>
+    </g>
+    <g class="s s9">
+      <text x="26" y="464" xml:space="preserve"><tspan fill="#9ece6a">$ </tspan>./apply.sh check --only panel,dock,terminal</text>
+    </g>
+    <g class="s s10">
+      <text x="26" y="483" xml:space="preserve"><tspan fill="#7aa2f7">==&gt; </tspan><tspan fill="#ffffff">xfce-panels-gnome-style: check for user (~)</tspan></text>
+      <text x="26" y="502" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> packages: all required packages are installed</text>
+      <text x="26" y="521" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> packages: 1 optional ones are not installed (packages.txt)</text>
+      <text x="26" y="540" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> panel: layout active</text>
+      <text x="26" y="559" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> dock: theme file present</text>
+      <text x="26" y="578" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> dock: theme active</text>
+      <text x="26" y="597" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> terminal: Tokyo Night active</text>
+    </g>
+    <g class="s s11"><text x="26" y="616" fill="#9ece6a">$</text><rect class="blink" x="42" y="605" width="8" height="15" fill="#c0caf5"/></g>
+  </g>
+</svg>

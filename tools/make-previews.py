@@ -72,7 +72,7 @@ def panel(x0, y0, width_units, view_from, scale, hh=36):
         g += f'<circle cx="{98+i*16}" cy="{cy}" r="3.6" fill="{DIM}"/>'
     # vitals
     x = 178
-    items = [("cpu", "6%", 34), ("ram", "1.84GB (6%)", 96), ("gpu", "0%", 34), ("temp", "30°  43°", 62), ("disk", "85.45GB", 70)]
+    items = [("cpu", "6%", 34), ("ram", "1.84GB (6%)", 96), ("gpu", "0%", 34), ("temp", "43°  30°", 62), ("disk", "85.45GB", 70)]
     for kind, txt, w in items:
         g += icon(kind, x, cy)
         g += t(x + 20, cy + 4.5, txt, 12.5, FG, 500)
@@ -161,7 +161,7 @@ write("preview-panel.svg", svg(W, H, b, d))
 W, H = 1500, 580
 d, b = wallpaper(W, H, 60)
 b += t(40, 46, "Monitoring on the panel", 24, FG, 700)
-b += t(40, 72, "Nothing runs in the background: the panel calls each script every 1–5 minutes (the vitals every 2 s). Hover an item for the details.", 14, DIM, 500)
+b += t(40, 72, "Nothing runs in the background: the panel calls each script on a timer: live values every 1–2 s, the rest every 1–5 min. Hover an item for the details.", 14, DIM, 500)
 
 
 def card(x, y, w, title, sub, strip, lines, ch=250):
@@ -177,7 +177,7 @@ def card(x, y, w, title, sub, strip, lines, ch=250):
 def strip_vitals(x, y):
     s = ""
     xx = x + 24
-    for kind, txt, w in [("cpu", "6%", 22), ("ram", "1.84GB (6%)", 80), ("gpu", "0%", 22), ("temp", "30° 43°", 48), ("disk", "85.45GB", 56)]:
+    for kind, txt, w in [("cpu", "6%", 22), ("ram", "1.84GB (6%)", 80), ("gpu", "0%", 22), ("temp", "43° 30°", 48), ("disk", "85.45GB", 56)]:
         s += icon(kind, xx, y + 17, 0.95) + t(xx + 18, y + 22, txt, 12, FG, 500)
         xx += 18 + w + 26
     return s

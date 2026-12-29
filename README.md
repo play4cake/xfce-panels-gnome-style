@@ -3,12 +3,14 @@
 <p align="center"><a href="#english">🇬🇧 English</a> · <a href="#russian">🇷🇺 Русский</a></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Xfce-4.20-2284F2?logo=xfce&logoColor=white" alt="Xfce 4.20">
-  <img src="https://img.shields.io/badge/MX%20Linux-25.3-000000?logo=mxlinux&logoColor=white" alt="MX Linux 25.3">
-  <img src="https://img.shields.io/badge/Debian-13-A81D33?logo=debian&logoColor=white" alt="Debian 13">
-  <img src="https://img.shields.io/badge/theme-Tokyo%20Night-ff9e64" alt="Tokyo Night">
-  <img src="https://img.shields.io/badge/bash-5+-4EAA25?logo=gnubash&logoColor=white" alt="bash 5+">
-  <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="MIT">
+  <a href="https://github.com/play4cake/xfce-panels-gnome-style/releases"><img src="https://img.shields.io/github/v/release/play4cake/xfce-panels-gnome-style?style=flat-square&amp;labelColor=1f2335&amp;color=ff9e64" alt="Release"></a>
+  <a href="https://github.com/play4cake/xfce-panels-gnome-style/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/play4cake/xfce-panels-gnome-style/ci.yml?branch=main&amp;label=CI&amp;style=flat-square&amp;labelColor=1f2335" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/play4cake/xfce-panels-gnome-style?style=flat-square&amp;labelColor=1f2335&amp;color=737aa2" alt="License: MIT"></a>
+  <img src="docs/badges/xfce.svg" alt="Xfce 4.20">
+  <img src="docs/badges/mx-linux.svg" alt="MX Linux 25.3">
+  <img src="docs/badges/debian.svg" alt="Debian 13">
+  <img src="docs/badges/tokyo-night.svg" alt="Tokyo Night">
+  <img src="docs/badges/bash.svg" alt="bash 5+">
 </p>
 
 <a id="contents"></a>
@@ -61,6 +63,10 @@ Monitoring items and what their tooltips say:
 
 <p align="center"><img src="docs/preview-monitoring.png" alt="Monitoring" width="100%"></p>
 
+Which script draws what, how often and from where:
+
+<p align="center"><img src="docs/panel-scripts.png" alt="Table of the panel scripts: ws.sh, vitals.sh, net.sh, uptime.sh, weather.sh and the spacers, with the interval, the data source, the click and the tooltip" width="100%"></p>
+
 Presets and colours:
 
 <p align="center"><img src="docs/preview-presets.png" alt="Presets" width="100%"></p>
@@ -89,7 +95,7 @@ Other Debian-family systems with Xfce (Debian, Xubuntu) should work the same, bu
 <a id="en-install"></a>
 ## 🚀 Install
 
-You need an Xfce session. Steps 1 and 2 are the only ones that need `sudo`, step 3 is your own user.
+You need an Xfce session. Only step 1 needs `sudo`, steps 2 and 3 run as your own user.
 
 ```sh
 git clone https://github.com/play4cake/xfce-panels-gnome-style.git
@@ -112,6 +118,12 @@ sudo ./install-deps.sh --no-theme         # packages only
 ```
 
 Modules: `gpanel` `panel` `dock` `terminal` `theme` `vscode`. Everything the script replaces is first saved to `~/.local/state/xfce-panels-gnome-style/`, `restore` takes it from there.
+
+<p align="center"><img src="docs/how-apply-works.png" alt="How it works: install-deps.sh gets packages and the theme, apply.sh runs the six modules, the state before the first apply is saved, restore puts it back" width="100%"></p>
+
+<p align="center"><img src="docs/terminal-apply.svg" alt="Terminal (drawing): apply.sh apply goes through the modules gpanel, panel, dock, terminal, theme and vscode; check then reports ok" width="90%"></p>
+
+<p align="center"><img src="docs/terminal-restore.svg" alt="Terminal (drawing): install-deps.sh --dry-run, the author dock preset, apply.sh restore" width="90%"><br><sub>The terminals are examples put together from the messages of the scripts, the home folder is shortened to <code>~</code></sub></p>
 
 <a id="en-theme"></a>
 ## 🎨 GTK theme
@@ -215,6 +227,10 @@ MIT, see [LICENSE](LICENSE). The GTK theme, Papirus icons and the VS Code theme 
 
 <p align="center"><img src="docs/preview-monitoring.png" alt="Мониторинг" width="100%"></p>
 
+Какой скрипт что рисует, как часто и откуда берёт данные:
+
+<p align="center"><img src="docs/panel-scripts.png" alt="Таблица скриптов панели: ws.sh, vitals.sh, net.sh, uptime.sh, weather.sh и отступы, с интервалом, источником данных, кликом и подсказкой" width="100%"></p>
+
 Пресеты и цвета:
 
 <p align="center"><img src="docs/preview-presets.png" alt="Пресеты" width="100%"></p>
@@ -266,6 +282,12 @@ sudo ./install-deps.sh --no-theme         # только пакеты
 ```
 
 Модули: `gpanel` `panel` `dock` `terminal` `theme` `vscode`. Всё, что скрипт заменяет, он сначала сохраняет в `~/.local/state/xfce-panels-gnome-style/`, `restore` берёт оттуда.
+
+<p align="center"><img src="docs/how-apply-works.png" alt="Как это работает: install-deps.sh ставит пакеты и тему, apply.sh проходит шесть модулей, состояние до первого применения сохраняется, restore возвращает его" width="100%"></p>
+
+<p align="center"><img src="docs/terminal-apply.svg" alt="Терминал (рисунок): apply.sh apply проходит модули gpanel, panel, dock, terminal, theme и vscode, затем check отвечает ok" width="90%"></p>
+
+<p align="center"><img src="docs/terminal-restore.svg" alt="Терминал (рисунок): install-deps.sh --dry-run, набор дока author, apply.sh restore" width="90%"><br><sub>Терминалы — примеры, собранные из сообщений скриптов, домашняя папка сокращена до <code>~</code></sub></p>
 
 <a id="ru-theme"></a>
 ## 🎨 Тема GTK
