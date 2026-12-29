@@ -47,7 +47,7 @@ This repo is **just the settings, as they are**: no packages and no theme source
 | Part | What it is |
 |---|---|
 | 🟧 **Workspace pill** | the current desktop is a long orange bar, the others are dots; click opens all applications |
-| 📊 **Vitals** | CPU %, RAM, GPU %, CPU/GPU temperature, free disk space; click opens the task manager |
+| 📊 **Vitals** | CPU %, RAM, GPU %, CPU/GPU temperature, free disk space; click opens the task manager. The CPU temperature comes from the `k10temp` driver (AMD), the GPU numbers from `nvidia-smi` (NVIDIA); on other hardware you see `?` there |
 | 🕒 **Clock + weather** | date and time with seconds exactly in the middle of the screen; temperature and condition next to it |
 | 🌐 **Network and uptime** | download / upload speed and time since boot |
 | 🔲 **App grid** | a Whisker menu that opens centred on the screen, like GNOME's overview |
@@ -211,7 +211,7 @@ MIT, see [LICENSE](LICENSE). The GTK theme, Papirus icons and the VS Code theme 
 | Часть | Что это |
 |---|---|
 | 🟧 **Пилюля рабочих столов** | текущий стол — длинная оранжевая полоска, остальные — точки; клик открывает все приложения |
-| 📊 **Мониторинг** | загрузка CPU, RAM, загрузка GPU, температуры CPU/GPU, свободное место на диске; клик открывает диспетчер задач |
+| 📊 **Мониторинг** | загрузка CPU, RAM, загрузка GPU, температуры CPU/GPU, свободное место на диске; клик открывает диспетчер задач. Температура CPU берётся из драйвера `k10temp` (AMD), данные GPU из `nvidia-smi` (NVIDIA); на другом железе там будет `?` |
 | 🕒 **Часы и погода** | дата и время с секундами ровно по центру экрана; рядом температура и описание |
 | 🌐 **Сеть и аптайм** | скорость скачивания/отдачи и время с момента включения |
 | 🔲 **Сетка приложений** | меню Whisker открывается по центру экрана, как обзор в GNOME |
