@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="481" viewBox="0 0 980 481">
+  <!-- Animated terminal: messages from install-deps.sh and apply.sh, an example and not a recording; the home folder is shortened to ~. With prefers-reduced-motion everything is shown at once -->
+  <style>
+    .s { animation-duration: 14s; animation-timing-function: steps(1, end); animation-iteration-count: infinite; animation-fill-mode: both; }
+    .s1 { animation-name: k1; } @keyframes k1 { 0% { opacity: 0; } 3% { opacity: 1; } 97% { opacity: 0; } }
+    .s2 { animation-name: k2; } @keyframes k2 { 0% { opacity: 0; } 9% { opacity: 1; } 97% { opacity: 0; } }
+    .s3 { animation-name: k3; } @keyframes k3 { 0% { opacity: 0; } 16% { opacity: 1; } 97% { opacity: 0; } }
+    .s4 { animation-name: k4; } @keyframes k4 { 0% { opacity: 0; } 30% { opacity: 1; } 97% { opacity: 0; } }
+    .s5 { animation-name: k5; } @keyframes k5 { 0% { opacity: 0; } 36% { opacity: 1; } 97% { opacity: 0; } }
+    .s6 { animation-name: k6; } @keyframes k6 { 0% { opacity: 0; } 60% { opacity: 1; } 97% { opacity: 0; } }
+    .s7 { animation-name: k7; } @keyframes k7 { 0% { opacity: 0; } 66% { opacity: 1; } 97% { opacity: 0; } }
+    .s8 { animation-name: k8; } @keyframes k8 { 0% { opacity: 0; } 90% { opacity: 1; } 97% { opacity: 0; } }
+    .blink { animation: blink 1s steps(1, end) infinite; }
+    @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .s, .blink { animation: none !important; opacity: 1 !important; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1428"/><stop offset="1" stop-color="#101b36"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24283b"/><stop offset="1" stop-color="#1f2335"/></linearGradient>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.5"/></filter>
+  </defs>
+  <rect width="980" height="481" rx="16" fill="url(#bg)"/>
+  <rect x="12" y="12" width="956" height="457" rx="12" fill="#1a1b26" stroke="#3b4261" filter="url(#sh)"/>
+  <path d="M12 24 A12 12 0 0 1 24 12 H956 A12 12 0 0 1 968 24 V46 H12 Z" fill="url(#bar)"/>
+  <circle cx="34" cy="29" r="6" fill="#f7768e"/><circle cx="54" cy="29" r="6" fill="#ff9e64"/><circle cx="74" cy="29" r="6" fill="#9ece6a"/>
+  <text x="490" y="34" font-family="DejaVu Sans, Noto Sans, sans-serif" font-size="13" fill="#a9b1d6" text-anchor="middle">desktop — xfce-panels-gnome-style: dry run, another dock, restore</text>
+  <g font-family="DejaVu Sans Mono, Noto Sans Mono, monospace" font-size="13" fill="#c0caf5">
+    <g class="s s1">
+      <text x="26" y="74" xml:space="preserve"><tspan fill="#9ece6a">$ </tspan>./install-deps.sh --dry-run</text>
+    </g>
+    <g class="s s2">
+      <text x="26" y="93" xml:space="preserve"><tspan fill="#7aa2f7">==&gt; </tspan><tspan fill="#ffffff">packages from packages.txt</tspan></text>
+      <text x="26" y="112" xml:space="preserve">    [dry-run] env DEBIAN_FRONTEND=noninteractive apt-get update -qq</text>
+      <text x="26" y="131" xml:space="preserve">    [dry-run] env DEBIAN_FRONTEND=noninteractive apt-get install -y plank xdotool sassc</text>
+    </g>
+    <g class="s s3">
+      <text x="26" y="150" xml:space="preserve"><tspan fill="#7aa2f7">==&gt; </tspan><tspan fill="#ffffff">GTK theme Tokyonight-Orange-Dark</tspan></text>
+      <text x="26" y="169" xml:space="preserve">    [dry-run] build Tokyonight-Orange-Dark from</text>
+      <text x="26" y="188" xml:space="preserve">      https://github.com/Fausto-Korpsvart/Tokyonight-GTK-Theme.git @ 6c340e05</text>
+    </g>
+    <g class="s s4">
+      <text x="26" y="217" xml:space="preserve"><tspan fill="#9ece6a">$ </tspan>./apply.sh apply --only dock --dock author</text>
+    </g>
+    <g class="s s5">
+      <text x="26" y="236" xml:space="preserve"><tspan fill="#7aa2f7">==&gt; </tspan><tspan fill="#ffffff">xfce-panels-gnome-style: apply for user (~)</tspan></text>
+      <text x="26" y="255" xml:space="preserve"><tspan fill="#7aa2f7">==&gt; </tspan><tspan fill="#ffffff">module: dock</tspan></text>
+      <text x="26" y="274" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> Plank theme Ubuntu-Dock, launchers (preset: dock-author), Show Applications</text>
+      <text x="26" y="293" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> plank restarted</text>
+      <text x="26" y="312" xml:space="preserve"><tspan fill="#7aa2f7">==&gt; </tspan><tspan fill="#ffffff">done (23 file(s) written). Undo: ./apply.sh restore</tspan></text>
+    </g>
+    <g class="s s6">
+      <text x="26" y="341" xml:space="preserve"><tspan fill="#9ece6a">$ </tspan>./apply.sh restore</text>
+    </g>
+    <g class="s s7">
+      <text x="26" y="360" xml:space="preserve"><tspan fill="#7aa2f7">==&gt; </tspan><tspan fill="#ffffff">restoring from ~/.local/state/xfce-panels-gnome-style</tspan></text>
+      <text x="26" y="379" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> xfconf / dconf values restored</text>
+      <text x="26" y="398" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> previous panel loaded</text>
+      <text x="26" y="417" xml:space="preserve">    <tspan fill="#9ece6a">ok</tspan> plank restarted</text>
+      <text x="26" y="436" xml:space="preserve"><tspan fill="#7aa2f7">==&gt; </tspan><tspan fill="#ffffff">restored.</tspan></text>
+    </g>
+    <g class="s s8"><text x="26" y="455" fill="#9ece6a">$</text><rect class="blink" x="42" y="444" width="8" height="15" fill="#c0caf5"/></g>
+  </g>
+</svg>
