@@ -1,28 +1,41 @@
-# Packages for xfce-panels-gnome-style. Tested on MX Linux 25.3 (Debian 13, Xfce 4.20, X11).
-# Format: required|theme|optional  <apt package>  # what it is for
-#   required = needed by the panel, dock and terminal configs
-#   theme    = only to build the GTK theme (install-deps.sh installs them unless --no-theme)
-# `./apply.sh check` reads this file; `sudo ./install-deps.sh` installs it.
-required xfce4-panel                 # the panel itself (comes with Xfce)
-required xfce4-panel-profiles        # loads the panel layout
-required xfce4-genmon-plugin         # the script-driven panel items (vitals, network, uptime, ...)
-required xfce4-weather-plugin        # weather icon and the cache the weather text is read from
-required xfce4-whiskermenu-plugin    # the grid-icon application menu
-required xfce4-pulseaudio-plugin     # volume icon
-required xfce4-notifyd               # notification plugin
-required xfce4-xkb-plugin            # keyboard layout indicator
-required xfce4-taskmanager           # opens when you click the vitals
-required xfce4-terminal              # terminal colours
-required plank                       # the dock
-required xdotool                     # workspaces pill, "Show Applications", screen size
-required dconf-cli                   # Plank settings
-required python3                     # weather text, VS Code merge
-required python3-gi                  # weather text: measures the label width
-required gir1.2-pango-1.0            # weather text: Pango bindings
-required fonts-ubuntu                # panel font (Ubuntu, Ubuntu Mono)
-required fonts-font-awesome          # icons in the vitals
-required papirus-icon-theme          # Papirus-Dark icons
-theme    git                         # to fetch the GTK theme sources
-theme    sassc                       # to build the GTK theme
-theme    gtk2-engines-murrine        # GTK2 engine for the theme
-optional nvidia-smi                 # GPU load and temperature in the vitals (the vitals work without it; package name differs per driver)
+# EN: Packages for xfce-panels-gnome-style. Tested on MX Linux 25.3 (Debian 13, Xfce 4.20, X11).
+#   Format: required|theme|optional  <apt package>  # what it is for
+#     required = needed by the panel, dock and terminal configs
+#     theme    = only to build the GTK theme (install-deps.sh installs them unless --no-theme)
+#   `./apply.sh check` reads this file; `sudo ./install-deps.sh` installs it.
+# RU: Пакеты для xfce-panels-gnome-style. Проверено на MX Linux 25.3 (Debian 13, Xfce 4.20, X11).
+#   Формат: required|theme|optional  <пакет apt>  # для чего он
+#     required = нужен настройкам панели, дока и терминала
+#     theme    = только для сборки темы GTK (install-deps.sh ставит их, если нет --no-theme)
+#   `./apply.sh check` читает этот файл; `sudo ./install-deps.sh` устанавливает пакеты из него.
+required xfce4-panel                 # the panel itself (comes with Xfce) · сама панель (идёт вместе с Xfce)
+required xfce4-panel-profiles        # loads the panel layout · загружает раскладку панели
+# EN: the script-driven panel items (vitals, network, uptime, ...)
+# RU: элементы панели на скриптах (показатели, сеть, время работы, ...)
+required xfce4-genmon-plugin
+# EN: weather icon and the cache the weather text is read from
+# RU: значок погоды и кэш, из которого берётся текст погоды
+required xfce4-weather-plugin
+required xfce4-whiskermenu-plugin    # the grid-icon application menu · меню приложений со значком-сеткой
+required xfce4-pulseaudio-plugin     # volume icon · значок громкости
+required xfce4-notifyd               # notification plugin · плагин уведомлений
+required xfce4-xkb-plugin            # keyboard layout indicator · индикатор раскладки клавиатуры
+required xfce4-taskmanager           # opens when you click the vitals · открывается по клику на показатели
+required xfce4-terminal              # terminal colours · цвета терминала
+required plank                       # the dock · сам док
+# EN: workspaces pill, "Show Applications", screen size
+# RU: индикатор рабочих столов, «Показать приложения», размер экрана
+required xdotool
+required dconf-cli                   # Plank settings · настройки Plank
+required python3                     # weather text, VS Code merge · текст погоды, слияние настроек VS Code
+required python3-gi                  # weather text: measures the label width · текст погоды: измеряет ширину подписи
+required gir1.2-pango-1.0            # weather text: Pango bindings · текст погоды: привязки Pango
+required fonts-ubuntu                # panel font (Ubuntu, Ubuntu Mono) · шрифт панели (Ubuntu, Ubuntu Mono)
+required fonts-font-awesome          # icons in the vitals · значки в показателях
+required papirus-icon-theme          # Papirus-Dark icons · значки Papirus-Dark
+theme    git                         # to fetch the GTK theme sources · чтобы скачать исходники темы GTK
+theme    sassc                       # to build the GTK theme · чтобы собрать тему GTK
+theme    gtk2-engines-murrine        # GTK2 engine for the theme · движок GTK2 для темы
+# EN: GPU load and temperature in the vitals (the vitals work without it; package name differs per driver)
+# RU: загрузка и температура GPU в показателях (они работают и без него; имя пакета зависит от драйвера)
+optional nvidia-smi

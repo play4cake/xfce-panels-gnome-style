@@ -1,17 +1,22 @@
 #!/usr/bin/env bash
-# xfce-panels-gnome-style / install-deps.sh
+# EN: xfce-panels-gnome-style / install-deps.sh: fetches everything the configs need on an Xfce desktop:
+#   the apt packages from packages.txt and the GTK theme (built from a pinned commit of
+#   Tokyonight-GTK-Theme). Run it once, as root, then run ./apply.sh apply as your desktop user.
 #
-# Fetches everything the configs need on an Xfce desktop: the apt packages from packages.txt and
-# the GTK theme (built from a pinned commit of Tokyonight-GTK-Theme). Run it once, as root,
-# then run ./apply.sh apply as your desktop user.
+#     sudo ./install-deps.sh [--dry-run] [--check] [--no-theme] [--vscode] [--optional] [--force]
+# RU: xfce-panels-gnome-style / install-deps.sh: ставит всё, что нужно настройкам на рабочем столе Xfce:
+#   пакеты apt из packages.txt и тему GTK (собирается из закреплённого коммита
+#   Tokyonight-GTK-Theme). Запустите один раз от root, затем ./apply.sh apply от своего пользователя.
 #
-#   sudo ./install-deps.sh [--dry-run] [--check] [--no-theme] [--vscode] [--optional] [--force]
+#     sudo ./install-deps.sh [--dry-run] [--check] [--no-theme] [--vscode] [--optional] [--force]
 set -Eeuo pipefail
 
 HERE=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)
 THEME="Tokyonight-Orange-Dark"
 THEME_REPO="https://github.com/Fausto-Korpsvart/Tokyonight-GTK-Theme.git"
-THEME_COMMIT="6c340e058e84c1975a038a8e5d1e384477225dc0"   # pinned: same look on every install
+# EN: pinned: same look on every install
+# RU: закреплён: одинаковый вид при каждой установке
+THEME_COMMIT="6c340e058e84c1975a038a8e5d1e384477225dc0"
 MARK=".xfce-panels-gnome-style-commit"
 DRY_RUN=0 CHECK=0 NO_THEME=0 VSCODE=0 OPTIONAL=0 FORCE=0
 
@@ -51,7 +56,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 
-# ---- is this an Xfce system we can work on?
+# --- is this an Xfce system we can work on? · это система с Xfce, с которой можно работать? ---
 command -v apt-get >/dev/null 2>&1 || die "apt-get not found: this script is for Debian-family systems. Install the packages from packages.txt by hand."
 is_xfce() {
   case "${XDG_CURRENT_DESKTOP:-}:${DESKTOP_SESSION:-}" in *[Xx][Ff][Cc][Ee]*) return 0 ;; esac
@@ -64,7 +69,7 @@ fi
 
 pkg_ok() { dpkg-query -W -f='${db:Status-Abbrev}' "$1" 2>/dev/null | grep -q '^ii'; }
 
-# ---- packages
+# --- packages · пакеты ---
 log "packages from packages.txt"
 want=() missing=()
 while read -r kind pkg _; do
@@ -81,14 +86,15 @@ elif [ "$CHECK" = 1 ]; then
   warn "missing: ${missing[*]}"
 else
   run env DEBIAN_FRONTEND=noninteractive apt-get update -qq
-  # install one by one if the batch fails, so one unknown name does not block the rest
+  # EN: install one by one if the batch fails, so one unknown name does not block the rest
+  # RU: если общая установка не прошла, ставим по одному: одно неизвестное имя не мешает остальным
   run env DEBIAN_FRONTEND=noninteractive apt-get install -y "${missing[@]}" || {
     warn "batch install failed, trying one by one"
     for p in "${missing[@]}"; do run env DEBIAN_FRONTEND=noninteractive apt-get install -y "$p" || warn "could not install $p"; done
   }
 fi
 
-# ---- GTK theme
+# --- GTK theme · тема GTK ---
 if [ "$NO_THEME" = 0 ]; then
   log "GTK theme $THEME"
   dir=/usr/share/themes/$THEME
@@ -105,8 +111,10 @@ if [ "$NO_THEME" = 0 ]; then
     git -C "$tmp" fetch -q --depth 1 "$THEME_REPO" "$THEME_COMMIT" || die "cannot fetch $THEME_REPO @ $THEME_COMMIT"
     git -C "$tmp" checkout -q FETCH_HEAD
     touch "$tmp/.start"
-    # The upstream installer ends with "xfce4-panel -r", which fails without a display although
-    # the theme is already built, so success is judged by fresh output files, not by the exit code.
+    # EN: The upstream installer ends with "xfce4-panel -r", which fails without a display although
+    #   the theme is already built, so success is judged by fresh output files, not by the exit code.
+    # RU: Установщик темы в конце вызывает "xfce4-panel -r": без экрана эта команда падает, хотя
+    #   тема уже собрана, поэтому успех определяется по свежим файлам, а не по коду выхода.
     (cd "$tmp/themes" && ./install.sh -d /usr/share/themes -t orange -c dark) >"$tmp/build.log" 2>&1 || true
     if [ -n "$(find "$dir/gtk-3.0/gtk.css" -newer "$tmp/.start" 2>/dev/null)" ]; then
       echo "$THEME_COMMIT" > "$dir/$MARK"
@@ -117,7 +125,7 @@ if [ "$NO_THEME" = 0 ]; then
   fi
 fi
 
-# ---- VS Code extension (optional)
+# --- VS Code extension (optional) · расширение VS Code (необязательно) ---
 if [ "$VSCODE" = 1 ]; then
   log "VS Code extension"
   desk=${SUDO_USER:-}

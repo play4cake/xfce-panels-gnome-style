@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Test stub: xfconf stored as files in $STUB_DIR/xfconf/<channel>/<property>.
+# EN: Test stub: xfconf stored as files in $STUB_DIR/xfconf/<channel>/<property>.
+# RU: Заглушка для тестов: xfconf хранится файлами в $STUB_DIR/xfconf/<канал>/<свойство>.
 ch="" pr="" val="" rm=0 have_s=0
 while [ $# -gt 0 ]; do
   case $1 in -c) ch=$2; shift ;; -p) pr=$2; shift ;; -s) val=$2; have_s=1; shift ;; -r) rm=1 ;; -n) ;; -t) shift ;; esac

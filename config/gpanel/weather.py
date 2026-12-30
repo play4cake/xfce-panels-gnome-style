@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-# 2026-11-05: temperature + short condition text from the xfce4-weather-plugin cache.
-# The condition is padded to a fixed PIXEL width (measured with Pango in the panel font),
-# so the centered clock never moves when "Fog" turns into "Partly cloudy".
+# EN: 2026-11-05: temperature + short condition text from the xfce4-weather-plugin cache.
+#   The condition is padded to a fixed PIXEL width (measured with Pango in the panel font),
+#   so the centered clock never moves when "Fog" turns into "Partly cloudy".
+# RU: 2026-11-05: температура и короткое описание погоды из кэша xfce4-weather-plugin.
+#   Описание дополняется до постоянной ширины в ПИКСЕЛЯХ (измеряется через Pango шрифтом панели),
+#   чтобы часы по центру не двигались, когда «Fog» меняется на «Partly cloudy».
 import glob, os, datetime, subprocess
 
-FONT = "Ubuntu Medium 11"      # font of the condition text (span below)
-WIDTH = 100                    # px; longest label "Thunderstorm" = 99 px
-COLOR = "#a9b1d6"              # Tokyo Night fg_dark
+FONT = "Ubuntu Medium 11"      # font of the condition text (span below) · шрифт описания погоды (span ниже)
+WIDTH = 100                    # px; longest label "Thunderstorm" = 99 px · px; самая длинная подпись "Thunderstorm" = 99 px
+COLOR = "#a9b1d6"              # Tokyo Night fg_dark · fg_dark из Tokyo Night
 
 files = sorted(glob.glob(os.path.expanduser("~/.cache/xfce4/weather/weatherdata_*")), key=os.path.getmtime)
 if not files:
@@ -25,11 +28,13 @@ with open(files[-1], encoding="utf-8") as f:
             k, v = line.split("=", 1)
             cur[k] = v
 
-# temperature/humidity/wind: latest point slice not in the future (else the first one)
+# EN: temperature/humidity/wind: latest point slice not in the future (else the first one)
+# RU: температура/влажность/ветер: последняя точка не из будущего (если такой нет, первая)
 points = [s for s in slices if s.get("start") == s.get("end") and "temperature_value" in s]
 past = [s for s in points if s["start"] <= now]
 pt = past[-1] if past else (points[0] if points else {})
-# condition: the shortest interval slice that covers "now"
+# EN: condition: the shortest interval slice that covers "now"
+# RU: погода: самый короткий интервал, в который попадает «сейчас»
 iv = [s for s in slices if s.get("start", "") <= now < s.get("end", "") and "symbol" in s]
 iv.sort(key=lambda s: s["end"])
 sym = iv[0]["symbol"] if iv else ""
@@ -65,7 +70,9 @@ def pad(text):
         lay = Pango.Layout.new(PangoCairo.FontMap.get_default().create_context())
         lay.set_font_description(Pango.FontDescription.from_string(FONT))
         out = text
-        for filler in (" ", " "):          # normal spaces, then hair spaces to fine-tune
+        # EN: normal spaces, then hair spaces to fine-tune
+        # RU: обычные пробелы, затем волосяные для точной подгонки
+        for filler in (" ", " "):
             while True:
                 lay.set_text(out + filler, -1)
                 if lay.get_pixel_size()[0] > WIDTH:
@@ -80,7 +87,8 @@ t = pt.get("temperature_value")
 temp = "%+.0f" % float(t) if t else "?"
 print("<txt> %s°  <span font_desc='%s' foreground='%s'>%s</span></txt>" % (temp, FONT, COLOR, pad(desc)))
 RU = (os.environ.get("LC_ALL") or os.environ.get("LC_MESSAGES") or os.environ.get("LANG") or "").startswith("ru")
-# place name = the first part of the weather plugin's location name (set in the plugin settings)
+# EN: place name = the first part of the weather plugin's location name (set in the plugin settings)
+# RU: название места = первая часть названия места в плагине погоды (задаётся в настройках плагина)
 try:
     place = subprocess.run(["xfconf-query", "-c", "xfce4-panel", "-p", "/plugins/plugin-9/location/name"],
                            capture_output=True, text=True, timeout=3).stdout.split(",")[0].strip()
