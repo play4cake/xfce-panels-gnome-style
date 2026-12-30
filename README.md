@@ -97,24 +97,57 @@ Other Debian-family systems with Xfce (Debian, Xubuntu) should work the same, bu
 
 You need an Xfce session. Only step 1 needs `sudo`, steps 2 and 3 run as your own user.
 
+Get the repository:
+
 ```sh
 git clone https://github.com/play4cake/xfce-panels-gnome-style.git
 cd xfce-panels-gnome-style
-
-sudo ./install-deps.sh        # 1. packages + GTK theme (downloads, needs internet)
-./apply.sh check              # 2. what is installed and what is applied
-./apply.sh apply              # 3. copy the configs, set the values
 ```
 
-Handy options:
+**1.** Install the packages and the GTK theme. This step downloads them, so it needs the internet:
 
 ```sh
-sudo ./install-deps.sh --dry-run          # show what would be installed
-sudo ./install-deps.sh --no-theme         # packages only
-./apply.sh apply --dry-run                # show what would be done
-./apply.sh apply --only panel,dock        # only some modules
-./apply.sh apply --dock author            # the author's launchers instead of the minimal set
-./apply.sh restore                        # put everything back as it was
+sudo ./install-deps.sh
+```
+
+**2.** See what is installed and what is applied:
+
+```sh
+./apply.sh check
+```
+
+**3.** Copy the configs and set the values:
+
+```sh
+./apply.sh apply
+```
+
+Options of `install-deps.sh`:
+
+```sh
+sudo ./install-deps.sh --dry-run
+sudo ./install-deps.sh --no-theme
+```
+
+- `--dry-run`: only show what would be installed.
+- `--no-theme`: packages only.
+
+Options of `apply.sh`:
+
+```sh
+./apply.sh apply --dry-run
+./apply.sh apply --only panel,dock
+./apply.sh apply --dock author
+```
+
+- `--dry-run`: only show what would be done.
+- `--only panel,dock`: only some modules.
+- `--dock author`: the author's launchers instead of the minimal set.
+
+Put everything back as it was:
+
+```sh
+./apply.sh restore
 ```
 
 Modules: `gpanel` `panel` `dock` `terminal` `theme` `vscode`. Everything the script replaces is first saved to `~/.local/state/xfce-panels-gnome-style/`, `restore` takes it from there.
@@ -199,7 +232,7 @@ MIT, see [LICENSE](LICENSE). The GTK theme, Papirus icons and the VS Code theme 
 
 # 🖥️ xfce-panels-gnome-style
 
-Конфиги, которые превращают обычную панель Xfce в панель **как в GNOME**: тонкая верхняя полоса с «пилюлей» рабочих столов, живой мониторинг системы, часы с погодой строго по центру и прозрачный док во всю ширину. Цвета — **Tokyo Night** с оранжевым акцентом.
+Конфиги, которые превращают обычную панель Xfce в панель **как в GNOME**: тонкая верхняя полоса с «пилюлей» рабочих столов, живой мониторинг системы, часы с погодой строго по центру и прозрачный док во всю ширину. Цвета **Tokyo Night** с оранжевым акцентом.
 
 В репозитории **только настройки, как они есть**: без пакетов и без исходников темы. Один скрипт копирует конфиги и умеет убрать их обратно. Второй (по желанию) сам докачает пакеты и тему.
 
@@ -210,7 +243,7 @@ MIT, see [LICENSE](LICENSE). The GTK theme, Papirus icons and the VS Code theme 
 
 | Часть | Что это |
 |---|---|
-| 🟧 **Пилюля рабочих столов** | текущий стол — длинная оранжевая полоска, остальные — точки; клик открывает все приложения |
+| 🟧 **Пилюля рабочих столов** | текущий стол показан длинной оранжевой полоской, остальные точками; клик открывает все приложения |
 | 📊 **Мониторинг** | загрузка CPU, RAM, загрузка GPU, температуры CPU/GPU, свободное место на диске; клик открывает диспетчер задач. Температура CPU берётся из драйвера `k10temp` (AMD), данные GPU из `nvidia-smi` (NVIDIA); на другом железе там будет `?` |
 | 🕒 **Часы и погода** | дата и время с секундами ровно по центру экрана; рядом температура и описание |
 | 🌐 **Сеть и аптайм** | скорость скачивания/отдачи и время с момента включения |
@@ -240,7 +273,7 @@ MIT, see [LICENSE](LICENSE). The GTK theme, Papirus icons and the VS Code theme 
 <a id="ru-packages"></a>
 ## 📦 Пакеты
 
-Настройки взяты с рабочего компьютера на **MX Linux 25.3 (Debian 13, Xfce 4.20, X11)**. Сам `apply.sh` проверен только автотестами с заглушками, на живой системе его ещё не запускали. Список пакетов лежит в [`packages.txt`](packages.txt); `./apply.sh check` покажет, чего не хватает.
+Настройки взяты с рабочего компьютера на **MX Linux 25.3 (Debian 13, Xfce 4.20, X11)**. Сам `apply.sh` проверен только в CI с заглушками, на живой системе его ещё не запускали. Список пакетов лежит в [`packages.txt`](packages.txt); `./apply.sh check` покажет, чего не хватает.
 
 | Пакет | Зачем |
 |---|---|
@@ -259,26 +292,59 @@ MIT, see [LICENSE](LICENSE). The GTK theme, Papirus icons and the VS Code theme 
 <a id="ru-install"></a>
 ## 🚀 Установка
 
-Нужна сессия Xfce. `sudo` нужен только на шаге 1, шаги 2 и 3 — от своего пользователя.
+Нужна сессия Xfce. `sudo` нужен только на шаге 1, шаги 2 и 3 выполняются от своего пользователя.
+
+Скачайте репозиторий:
 
 ```sh
 git clone https://github.com/play4cake/xfce-panels-gnome-style.git
 cd xfce-panels-gnome-style
-
-sudo ./install-deps.sh        # 1. пакеты + тема GTK (качает из сети)
-./apply.sh check              # 2. что установлено и что применено
-./apply.sh apply              # 3. скопировать конфиги, выставить значения
 ```
 
-Полезные ключи:
+**1.** Поставьте пакеты и тему GTK. На этом шаге всё скачивается, нужен интернет:
 
 ```sh
-sudo ./install-deps.sh --dry-run          # показать, что будет поставлено
-sudo ./install-deps.sh --no-theme         # только пакеты
-./apply.sh apply --dry-run                # показать, что будет сделано
-./apply.sh apply --only panel,dock        # только часть модулей
-./apply.sh apply --dock author            # ярлыки автора вместо минимального набора
-./apply.sh restore                        # вернуть всё как было
+sudo ./install-deps.sh
+```
+
+**2.** Посмотрите, что установлено и что применено:
+
+```sh
+./apply.sh check
+```
+
+**3.** Скопируйте конфиги и выставьте значения:
+
+```sh
+./apply.sh apply
+```
+
+Ключи `install-deps.sh`:
+
+```sh
+sudo ./install-deps.sh --dry-run
+sudo ./install-deps.sh --no-theme
+```
+
+- `--dry-run`: только показать, что будет поставлено.
+- `--no-theme`: только пакеты.
+
+Ключи `apply.sh`:
+
+```sh
+./apply.sh apply --dry-run
+./apply.sh apply --only panel,dock
+./apply.sh apply --dock author
+```
+
+- `--dry-run`: только показать, что будет сделано.
+- `--only panel,dock`: только часть модулей.
+- `--dock author`: ярлыки автора вместо минимального набора.
+
+Вернуть всё как было:
+
+```sh
+./apply.sh restore
 ```
 
 Модули: `gpanel` `panel` `dock` `terminal` `theme` `vscode`. Всё, что скрипт заменяет, он сначала сохраняет в `~/.local/state/xfce-panels-gnome-style/`, `restore` берёт оттуда.
@@ -287,7 +353,7 @@ sudo ./install-deps.sh --no-theme         # только пакеты
 
 <p align="center"><img src="docs/terminal-apply.svg" alt="Терминал (рисунок): apply.sh apply проходит модули gpanel, panel, dock, terminal, theme и vscode, затем check отвечает ok" width="90%"></p>
 
-<p align="center"><img src="docs/terminal-restore.svg" alt="Терминал (рисунок): install-deps.sh --dry-run, набор дока author, apply.sh restore" width="90%"><br><sub>Терминалы — примеры, собранные из сообщений скриптов, домашняя папка сокращена до <code>~</code></sub></p>
+<p align="center"><img src="docs/terminal-restore.svg" alt="Терминал (рисунок): install-deps.sh --dry-run, набор дока author, apply.sh restore" width="90%"><br><sub>Терминалы нарисованы как примеры, собранные из сообщений скриптов, домашняя папка сокращена до <code>~</code></sub></p>
 
 <a id="ru-theme"></a>
 ## 🎨 Тема GTK
@@ -309,7 +375,7 @@ cd themes && sudo ./install.sh -d /usr/share/themes -t orange -c dark
 - **Ширина экрана.** Раскладка подогнана под экран **2560 px** (21:9). Центр панели берётся из ширины вашего экрана. На другой ширине часы остаются на панели, но отступы нужно подправить: `config/gpanel/spacer.sh` (пробелы перед блоком часов, по 3 px), `edge.sh` и `edge-right.sh` (боковые отступы).
 - **Место для погоды.** По умолчанию Берлин. Правый клик по погоде → Свойства → Местоположение. Название в подсказке берётся оттуда.
 - **Язык подсказок.** Русский, если локаль сессии `ru_*`, иначе английский.
-- **Ярлыки дока.** Скопируйте папку из `presets/`, правьте `dock-items.txt` и файлы `*.dockitem`, применяйте через `--dock /путь/к/папке`. Папки `presets/local-*` не попадают в git.
+- **Ярлыки дока.** Скопируйте папку из `presets/`, правьте `dock-items.txt` и файлы `*.dockitem`, применяйте через `--dock /путь/к/папке`. Папки в `presets/`, имя которых начинается с `local-`, не попадают в git.
 - **Цвет акцента.** `#ff9e64` используется в `config/gpanel/ws.sh`, `net.sh`, `config/terminal/` и `config/vscode/`.
 - **Положение часов.** Часы стоят точно по центру, только пока всё на панели держит постоянную ширину; поэтому скрипты добивают свои числа.
 
