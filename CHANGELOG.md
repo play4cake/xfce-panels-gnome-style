@@ -3,6 +3,7 @@
 ## Unreleased
 
 - README: pictures of the panel scripts, of how `apply.sh` works and of the terminal output, local badges. No code changes.
+- README: the English and Russian parts match, explanations moved out of the code blocks.
 
 ## 1.0.1 — 2026-12-16
 
