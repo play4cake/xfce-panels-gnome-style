@@ -1,13 +1,20 @@
 #!/bin/bash
-# Vitals-like: CPU %, RAM, GPU %, CPU/GPU temp, free space on /.
-# 2026-11-05: CPU temp found by hwmon NAME (k10temp) - numbers shift when drivetemp loads;
-# fractional RAM/disk like fastfetch; numbers left-padded with U+2007 FIGURE SPACE (same
-# width as a digit in Ubuntu) so the panel width never changes and the centered clock stays put.
-# Tooltip language: Russian when the session locale is ru_*, English otherwise.
+# EN: Vitals-like: CPU %, RAM, GPU %, CPU/GPU temp, free space on /.
+#   2026-11-05: CPU temp found by hwmon NAME (k10temp) - numbers shift when drivetemp loads;
+#   fractional RAM/disk like fastfetch; numbers left-padded with U+2007 FIGURE SPACE (same
+#   width as a digit in Ubuntu) so the panel width never changes and the centered clock stays put.
+#   Tooltip language: Russian when the session locale is ru_*, English otherwise.
+# RU: Как Vitals: CPU %, ОЗУ, GPU %, температура CPU/GPU, свободное место на /.
+#   2026-11-05: температура CPU ищется по ИМЕНИ hwmon (k10temp), потому что номера сдвигаются, когда
+#   загружается drivetemp; ОЗУ и диск дробные, как в fastfetch; числа дополнены слева знаком
+#   U+2007 FIGURE SPACE (в Ubuntu он шириной с цифру), поэтому ширина панели не меняется и часы стоят на месте.
+#   Язык подсказки: русский, если локаль сеанса ru_*, иначе английский.
 case "${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}" in ru*) L=ru ;; *) L=en ;; esac
 I() { printf "<span font_family='FontAwesome' foreground='#737aa2'>\u$1</span>"; }
 FS=$(printf ' ')
-F() { local s; s=$(printf "%${1}s" "$2"); printf '%s' "${s// /$FS}"; }   # pad with figure spaces
+# EN: pad with figure spaces
+# RU: дополнить пробелами шириной с цифру
+F() { local s; s=$(printf "%${1}s" "$2"); printf '%s' "${s// /$FS}"; }
 S=${XDG_RUNTIME_DIR:-/tmp}/gpanel-cpu
 read -r _ u n s id io irq sirq st _ < /proc/stat
 t=$((u+n+s+id+io+irq+sirq+st)); b=$((id+io))

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# apply.sh against a throw-away HOME with stub xfconf/dconf/panel tools. Touches nothing real.
+# EN: apply.sh against a throw-away HOME with stub xfconf/dconf/panel tools. Touches nothing real.
+# RU: apply.sh во временном HOME с заглушками xfconf, dconf и панели. Настоящие настройки не трогаются.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT

@@ -1,5 +1,7 @@
-# xfce4-terminal (xfconf channel xfce4-terminal): Tokyo Night (Night) + orange accent.
-# PROP<TAB>TYPE<TAB>VALUE - only colours, user prefs (font, transparency, size) are left alone.
+# EN: xfce4-terminal (xfconf channel xfce4-terminal): Tokyo Night (Night) + orange accent.
+#   PROP<TAB>TYPE<TAB>VALUE, only colours, user prefs (font, transparency, size) are left alone.
+# RU: xfce4-terminal (канал xfconf xfce4-terminal): Tokyo Night (Night) + оранжевый акцент.
+#   СВОЙСТВО<TAB>ТИП<TAB>ЗНАЧЕНИЕ, только цвета, настройки пользователя (шрифт, прозрачность, размер) не меняются.
 /color-foreground	string	#c0caf5
 /color-background	string	#1a1b26
 /color-cursor	string	#ff9e64

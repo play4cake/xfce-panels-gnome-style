@@ -1,15 +1,24 @@
 #!/usr/bin/env bash
-# xfce-panels-gnome-style / apply.sh
+# EN: xfce-panels-gnome-style / apply.sh: puts the config files of this repo onto an Xfce desktop and can
+#   take them off again.
+#   It does NOT install packages and does NOT download anything: the packages you need are
+#   listed in packages.txt and in the README, `./apply.sh check` tells you which are missing.
 #
-# Puts the config files of this repo onto an Xfce desktop and can take them off again.
-# It does NOT install packages and does NOT download anything: the packages you need are
-# listed in packages.txt and in the README, `./apply.sh check` tells you which are missing.
+#     ./apply.sh check                 report what is installed / applied, change nothing
+#     ./apply.sh apply [options]       copy the configs, set the xfconf/dconf values
+#     ./apply.sh restore               put everything back as it was before the first apply
 #
-#   ./apply.sh check                 report what is installed / applied, change nothing
-#   ./apply.sh apply [options]       copy the configs, set the xfconf/dconf values
-#   ./apply.sh restore               put everything back as it was before the first apply
+#   Runs as the desktop user (no root), inside the graphical session.
+# RU: xfce-panels-gnome-style / apply.sh: ставит настройки из этого репо на рабочий стол Xfce и умеет
+#   убрать их обратно.
+#   Пакеты НЕ устанавливает и ничего НЕ скачивает: нужные пакеты перечислены
+#   в packages.txt и в README, `./apply.sh check` покажет, каких не хватает.
 #
-# Runs as the desktop user (no root), inside the graphical session.
+#     ./apply.sh check                 показать, что установлено и применено, ничего не менять
+#     ./apply.sh apply [параметры]     скопировать настройки, задать значения xfconf/dconf
+#     ./apply.sh restore               вернуть всё как было до первого apply
+#
+#   Запускается от пользователя рабочего стола (не root), внутри графического сеанса.
 set -Eeuo pipefail
 
 HERE=$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)
@@ -53,7 +62,7 @@ The previous state is saved to $STATE
 EOF
 }
 
-# ------------------------------------------------------------------ helpers
+# --- helpers · мелочи ---
 run() { if [ "$DRY_RUN" = 1 ]; then printf '    [dry-run] %s\n' "$*"; else "$@"; fi; }
 
 have_session() {
@@ -62,7 +71,8 @@ have_session() {
 
 xfq_get() { xfconf-query -c "$1" -p "$2" 2>/dev/null || true; }
 
-# previous.tsv: KIND<TAB>KEY<TAB>VALUE, the first record wins (the state before our first apply)
+# EN: previous.tsv: KIND<TAB>KEY<TAB>VALUE, the first record wins (the state before our first apply)
+# RU: previous.tsv: ВИД<TAB>КЛЮЧ<TAB>ЗНАЧЕНИЕ, остаётся первая запись (состояние до нашего первого apply)
 state_record() {
   [ "$DRY_RUN" = 1 ] && return 0
   mkdir -p "$STATE"; touch "$STATE/previous.tsv"
@@ -70,7 +80,8 @@ state_record() {
   printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$STATE/previous.tsv"
 }
 
-# xfq_apply CHANNEL PROP TYPE VALUE   (creates the property if it does not exist yet)
+# EN: xfq_apply CHANNEL PROP TYPE VALUE   (creates the property if it does not exist yet)
+# RU: xfq_apply КАНАЛ СВОЙСТВО ТИП ЗНАЧЕНИЕ   (создаёт свойство, если его ещё нет)
 xfq_apply() {
   local cur; cur=$(xfq_get "$1" "$2")
   [ "$cur" = "$4" ] && return 0
@@ -78,12 +89,13 @@ xfq_apply() {
   run sh -c 'xfconf-query -c "$1" -p "$2" -s "$4" 2>/dev/null || xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4"' _ "$1" "$2" "$3" "$4"
 }
 
-# Copy a repo file to DST, filling in the @placeholders@. An existing different file is backed up once.
+# EN: Copy a repo file to DST, filling in the @placeholders@. An existing different file is backed up once.
+# RU: Копирует файл репо в DST и подставляет @метки@. Существующий другой файл один раз сохраняется в копию.
 render() {
   sed -e "s#@HOME@#$HOME#g" -e "s#@GPANEL@#$GPANEL#g" -e "s#@CENTER_X@#$CENTER_X#g" \
       -e "s#@DOCK_ITEMS@#${DOCK_ITEMS:-}#g" "$1"
 }
-put() {  # put SRC DST [MODE]
+put() {  # arguments: SRC DST [MODE] · аргументы: ИСТОЧНИК НАЗНАЧЕНИЕ [ПРАВА]
   local src=$1 dst=$2 mode=${3:-644} tmp
   tmp=$(mktemp)
   render "$src" > "$tmp"
@@ -99,7 +111,8 @@ put() {  # put SRC DST [MODE]
   CHANGED=$((CHANGED + 1))
 }
 
-# Managed text block (idempotent): block_set FILE MARKER CONTENT_FILE
+# EN: Managed text block (idempotent): block_set FILE MARKER CONTENT_FILE
+# RU: Управляемый блок текста (можно повторять): block_set ФАЙЛ МЕТКА ФАЙЛ_С_ТЕКСТОМ
 block_set() {
   local f=$1 m=$2 c=$3
   if [ "$DRY_RUN" = 1 ]; then printf '    [dry-run] managed block "%s" in %s\n' "$m" "$f"; return 0; fi
@@ -119,7 +132,9 @@ screen_width() {
   echo "${w:-2560}"
 }
 
-theme_dir() {  # prints the folder of an installed GTK theme, empty if it is not installed
+# EN: prints the folder of an installed GTK theme, empty if it is not installed
+# RU: выводит папку установленной темы GTK, пусто, если темы нет
+theme_dir() {
   local d
   for d in "$HOME/.themes" "$HOME/.local/share/themes" /usr/local/share/themes /usr/share/themes; do
     [ -d "$d/$1/gtk-3.0" ] && { echo "$d/$1"; return 0; }
@@ -156,7 +171,7 @@ restart_plank() {
   plank_running && ok "plank restarted" || warn "plank is not running - start it from the session"
 }
 
-# ------------------------------------------------------------------ gpanel
+# --- gpanel scripts · скрипты gpanel ---
 m_gpanel() {
   local f
   for f in "$HERE"/config/gpanel/*; do put "$f" "$GPANEL/$(basename "$f")" 755; done
@@ -168,7 +183,7 @@ c_gpanel() {
   [ "$n" -eq 0 ] && ok "gpanel: scripts present" || warn "gpanel: $n script(s) missing in $GPANEL"
 }
 
-# ------------------------------------------------------------------ panel
+# --- panel · панель ---
 m_panel() {
   m_gpanel
   have_session || { warn "no session / --no-session: panel layout not loaded"; return 0; }
@@ -197,7 +212,7 @@ c_panel() {
   [ "$ours" = "$cur" ] && ok "panel: layout active" || warn "panel: layout not active"
 }
 
-# ------------------------------------------------------------------ dock
+# --- dock · док ---
 m_dock() {
   local pdir
   if [ -d "$HERE/presets/dock-$DOCK" ]; then pdir="$HERE/presets/dock-$DOCK"; elif [ -d "$DOCK" ]; then pdir=$(cd "$DOCK" && pwd); else die "no such dock preset: $DOCK"; fi
@@ -231,7 +246,7 @@ c_dock() {
   fi
 }
 
-# ------------------------------------------------------------------ terminal
+# --- terminal · терминал ---
 m_terminal() {
   put "$HERE/config/terminal/tokyo-night.theme" "$HOME/.local/share/xfce4/terminal/colorschemes/tokyo-night.theme"
   if have_session; then
@@ -250,7 +265,7 @@ c_terminal() {
   [ "$(xfq_get xfce4-terminal /color-background)" = "#1a1b26" ] && ok "terminal: Tokyo Night active" || warn "terminal: not active"
 }
 
-# ------------------------------------------------------------------ theme
+# --- theme · тема ---
 m_theme() {
   local tdir; tdir=$(theme_dir "$THEME")
   if [ -z "$tdir" ]; then
@@ -265,7 +280,8 @@ m_theme() {
   else
     warn "no session / --no-session: theme names not set"
   fi
-  # libadwaita / GTK4 apps read ~/.config/gtk-4.0
+  # EN: libadwaita / GTK4 apps read ~/.config/gtk-4.0
+  # RU: приложения libadwaita / GTK4 читают ~/.config/gtk-4.0
   local g4="$HOME/.config/gtk-4.0" f
   if [ -d "$tdir/gtk-4.0" ]; then
     run mkdir -p "$g4"
@@ -290,7 +306,7 @@ c_theme() {
   [ "$(xfq_get xfwm4 /general/theme)" = "$THEME" ] && ok "theme: xfwm4 active" || warn "theme: xfwm4 is '$(xfq_get xfwm4 /general/theme)'"
 }
 
-# ------------------------------------------------------------------ vscode
+# --- VS Code colours · цвета VS Code ---
 m_vscode() {
   local dst="$HOME/.config/Code/User/settings.json"
   if [ ! -d "$HOME/.config/Code" ]; then warn "VS Code settings folder not found - skipped"; return 0; fi
@@ -316,7 +332,7 @@ c_vscode() {
   grep -q '"Tokyo Night"' "$HOME/.config/Code/User/settings.json" 2>/dev/null && ok "vscode: colour keys present" || warn "vscode: colour keys missing"
 }
 
-# ------------------------------------------------------------------ packages (check only)
+# --- packages (check only) · пакеты (только проверка) ---
 c_packages() {
   command -v dpkg-query >/dev/null 2>&1 || { warn "packages: not a Debian-family system, check packages.txt by hand"; return 0; }
   local kind pkg miss=0 optmiss=0
@@ -329,7 +345,7 @@ c_packages() {
   [ "$optmiss" -eq 0 ] || ok "packages: $optmiss optional ones are not installed (packages.txt)"
 }
 
-# ------------------------------------------------------------------ restore
+# --- restore · возврат ---
 do_restore() {
   [ -d "$STATE" ] || die "nothing to restore: $STATE does not exist (apply was never run)"
   log "restoring from $STATE"
@@ -349,7 +365,8 @@ do_restore() {
   elif [ -f "$STATE/previous.tsv" ]; then
     warn "no session: xfconf/dconf values were NOT restored (run restore inside the session)"
   fi
-  # files we replaced come back, files we created go away
+  # EN: files we replaced come back, files we created go away
+  # RU: заменённые нами файлы возвращаются, созданные нами удаляются
   local f
   if [ -d "$STATE/backup" ]; then
     while IFS= read -r -d '' f; do
@@ -364,10 +381,12 @@ do_restore() {
       [ "$DRY_RUN" = 1 ] || rmdir "$(dirname "$f")" 2>/dev/null || true
     done < "$STATE/created.list"
   fi
-  # a gtk.css that only held our block is gone now; otherwise drop the block
+  # EN: a gtk.css that only held our block is gone now; otherwise drop the block
+  # RU: gtk.css, где был только наш блок, уже удалён; в остальных случаях убираем блок
   local css="$HOME/.config/gtk-3.0/gtk.css"
   [ -f "$css" ] && run sed -i "/>>> $PROJECT whisker >>>/,/<<< $PROJECT whisker <<</d" "$css"
-  # gtk-4.0 links we made (only symlinks pointing into a theme folder)
+  # EN: gtk-4.0 links we made (only symlinks pointing into a theme folder)
+  # RU: ссылки gtk-4.0, которые сделали мы (только символические, ведущие в папку темы)
   local g4="$HOME/.config/gtk-4.0" l
   for l in assets gtk.css gtk-dark.css; do
     if [ -L "$g4/$l" ] && [ ! -e "$STATE/backup$g4/$l" ]; then run rm -f "$g4/$l"; fi
@@ -380,7 +399,7 @@ do_restore() {
   log "restored."
 }
 
-# ------------------------------------------------------------------ main
+# --- main part · основная часть ---
 while [ $# -gt 0 ]; do
   case $1 in
     check|apply|restore) CMD=$1; shift ;;

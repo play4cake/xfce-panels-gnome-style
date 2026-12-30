@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Test stub: dconf keys stored as files in $STUB_DIR/dconf.
+# EN: Test stub: dconf keys stored as files in $STUB_DIR/dconf.
+# RU: Заглушка для тестов: ключи dconf хранятся файлами в $STUB_DIR/dconf.
 d="$STUB_DIR/dconf"
 case $1 in
   read)  [ -f "$d$2" ] && cat "$d$2" ;;

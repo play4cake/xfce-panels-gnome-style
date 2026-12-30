@@ -1,5 +1,6 @@
 #!/bin/bash
-# GNOME-style workspace pill: current = long bar, others = dots. Click: app search.
+# EN: GNOME-style workspace pill: current = long bar, others = dots. Click: app search.
+# RU: Индикатор рабочих столов, как в GNOME: текущий = длинная полоска, остальные = точки. Клик: поиск приложений.
 case "${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}" in ru*) L=ru ;; *) L=en ;; esac
 n=$(xdotool get_num_desktops 2>/dev/null || echo 1); c=$(xdotool get_desktop 2>/dev/null || echo 0)
 o=""

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Draws the preview images (docs/*.svg) from the real palette and layout of the configs.
-Run: python3 -I tools/make-previews.py && tools/render-images.sh   (needs Chrome/Chromium)"""
+"""EN: Draws the preview images (docs/*.svg) from the real palette and layout of the configs.
+  Run: python3 -I tools/make-previews.py && tools/render-images.sh   (needs Chrome/Chromium)
+RU: Рисует картинки для просмотра (docs/*.svg) по настоящей палитре и раскладке из настроек.
+  Запуск: python3 -I tools/make-previews.py && tools/render-images.sh   (нужен Chrome/Chromium)
+"""
 import os
 
 BG, WIN, SURF, SURF2 = "#0a1428", "#1a1b26", "#24283b", "#292e42"
@@ -20,7 +23,9 @@ def t(x, y, s, size=11, fill=FG, weight=500, anchor="start", family=FONT, extra=
 
 
 def icon(kind, x, cy, s=1.0, fill=ICON):
-    """Tiny vector stand-ins for the FontAwesome glyphs of the vitals (x = left edge)."""
+    """EN: Tiny vector stand-ins for the FontAwesome glyphs of the vitals (x = left edge).
+    RU: Маленькие векторные замены значков FontAwesome из показателей (x = левый край).
+    """
     r = 6 * s
     if kind == "cpu":
         return (f'<rect x="{x+2*s:.1f}" y="{cy-4*s:.1f}" width="{8*s:.1f}" height="{8*s:.1f}" rx="1" fill="none" stroke="{fill}" stroke-width="{1.4*s:.1f}"/>'
@@ -62,31 +67,34 @@ def icon(kind, x, cy, s=1.0, fill=ICON):
 
 
 def panel(x0, y0, width_units, view_from, scale, hh=36):
-    """The real 2560 px panel, cut to the range [view_from, view_from+width_units) and drawn at `scale`."""
+    """EN: The real 2560 px panel, cut to the range [view_from, view_from+width_units) and drawn at `scale`.
+    RU: Настоящая панель 2560 px, вырезанная по диапазону [view_from, view_from+width_units), в масштабе `scale`.
+    """
     g = f'<g transform="translate({x0},{y0}) scale({scale})"><clipPath id="c{view_from}"><rect x="{view_from}" width="{width_units}" height="{hh}"/></clipPath><g clip-path="url(#c{view_from})" transform="translate({-view_from},0)">'
     g += f'<rect x="0" y="0" width="2560" height="{hh}" fill="{BG}" fill-opacity="0.92"/>'
     cy = hh / 2
-    # workspaces pill: current = long orange bar, others = dots
+    # EN: workspaces pill: current = long orange bar, others = dots
+    # RU: индикатор рабочих столов: текущий = длинная оранжевая полоска, остальные = точки
     g += f'<rect x="56" y="{cy-2}" width="26" height="4" rx="2" fill="{ACC}"/>'
     for i in range(3):
         g += f'<circle cx="{98+i*16}" cy="{cy}" r="3.6" fill="{DIM}"/>'
-    # vitals
+    # vitals · показатели
     x = 178
     items = [("cpu", "6%", 34), ("ram", "1.84GB (6%)", 96), ("gpu", "0%", 34), ("temp", "43°  30°", 62), ("disk", "85.45GB", 70)]
     for kind, txt, w in items:
         g += icon(kind, x, cy)
         g += t(x + 20, cy + 4.5, txt, 12.5, FG, 500)
         x += 20 + w + 34
-    # centre block
+    # centre block · блок по центру
     g += icon("grid", 1118, cy, 0.9, FGD)
     g += t(1166, cy + 4.5, "Thu 5 Nov   07:38:27", 13, FG, 700)
     g += icon("sun", 1322, cy, 0.9)
     g += t(1346, cy + 4.5, "+2°", 13, FG, 700) + t(1382, cy + 4.5, "Sleet", 12.5, FGD, 500)
-    # network speed
+    # network speed · скорость сети
     g += t(1650, cy + 5, "↓", 13, COOL, 700, family=MONO) + t(1664, cy + 5, "155 B/s", 14.5, FG, 700, family=MONO)
     g += t(1760, cy + 5, "↑", 13, ACC, 700, family=MONO) + t(1774, cy + 5, "65 B/s", 14.5, FG, 700, family=MONO)
     g += icon("clock", 1900, cy, 0.9) + t(1922, cy + 4.5, "9m", 12.5, FG, 500)
-    # tray
+    # tray · область уведомлений
     g += f'<circle cx="2010" cy="{cy}" r="6" fill="none" stroke="{ICON}" stroke-width="1.4"/><circle cx="2042" cy="{cy}" r="6" fill="{ICON}" fill-opacity=".5"/><rect x="2066" y="{cy-6}" width="12" height="12" rx="3" fill="none" stroke="{ICON}" stroke-width="1.4"/>'
     g += t(2108, cy + 4.5, "EN", 12.5, FG, 500) + icon("vol", 2142, cy, 1, FGD) + icon("bell", 2178, cy, 1, FGD) + icon("power", 2214, cy, 1, FGD)
     g += "</g></g>"
@@ -124,7 +132,7 @@ def write(name, s):
         f.write(s)
 
 
-# ------------------------------------------------------------------ banner 1280x320
+# --- banner 1280x320 · баннер 1280x320 ---
 W, H = 1280, 320
 d, b = wallpaper(W, H)
 b += panel(0, 0, 2560, 0, 0.5, 36)
@@ -135,7 +143,7 @@ b += t(640, 226, "Конфиги панели Xfce в стиле GNOME · EN / R
 b += dock(0, 262, W, 9, 28)
 write("banner.svg", svg(W, H, b, d))
 
-# ------------------------------------------------------------------ panel preview 1800 x 520
+# --- panel preview 1800 x 520 · картинка панели 1800 x 520 ---
 W, H = 1800, 590
 d, b = wallpaper(W, H, 60)
 b += t(40, 46, "The top panel, left part and right part at 1.2×", 22, FG, 700)
@@ -152,12 +160,13 @@ for row, (vf, vw, yy, caps) in enumerate([
             continue
         b += f'<path d="M{px:.0f} {yy+36*sc+6:.0f}v22" stroke="{ACC}" stroke-width="1.5"/><circle cx="{px:.0f}" cy="{yy+36*sc+30:.0f}" r="3" fill="{ACC}"/>'
         b += t(px + 10, yy + 36 * sc + 34, cap, 15, FG, 700) + t(px + 10, yy + 36 * sc + 54, sub, 12.5, DIM, 500, family=MONO)
-# right half needs width 1280 more -> second row starts at 1280
+# EN: the dock below the two halves of the panel
+# RU: док под двумя половинами панели
 b += dock(0, 478, W, 8, 30)
 b += t(W / 2, 560, "Plank dock, full width, transparent", 13, DIM, 500, "middle")
 write("preview-panel.svg", svg(W, H, b, d))
 
-# ------------------------------------------------------------------ monitoring 1500 x 640
+# --- monitoring 1500 x 640 · показатели 1500 x 640 ---
 W, H = 1500, 580
 d, b = wallpaper(W, H, 60)
 b += t(40, 46, "Monitoring on the panel", 24, FG, 700)
@@ -200,7 +209,7 @@ b += card(760, 380, 700, "ws.sh", "GNOME-style workspace pill — click opens th
           ["Workspace 1 of 4 · click: all applications"], 170)
 write("preview-monitoring.svg", svg(W, H, b, d))
 
-# ------------------------------------------------------------------ presets 1500 x 700
+# --- presets 1500 x 700 · наборы 1500 x 700 ---
 W, H = 1500, 700
 d, b = wallpaper(W, H, 60)
 b += t(40, 46, "Presets", 24, FG, 700)
@@ -214,7 +223,7 @@ sw = [("#0a1428", "panel / dock"), ("#1a1b26", "windows"), ("#24283b", "surfaces
 for i, (c, n) in enumerate(sw):
     x = 40 + i * 118
     b += f'<rect x="{x}" y="376" width="104" height="54" rx="8" fill="{c}" stroke="{SURF2}"/>' + t(x, 450, c, 12.5, FGD, 500, family=MONO) + t(x, 467, n, 12, DIM, 500)
-# terminal
+# terminal · терминал
 b += f'<rect x="40" y="490" width="640" height="180" rx="8" fill="{WIN}" stroke="{SURF2}"/><rect x="40" y="490" width="640" height="26" rx="8" fill="{SURF}"/>'
 b += t(60, 508, "xfce4-terminal", 12, FGD, 500)
 b += t(60, 542, "$ ./apply.sh check", 14, FG, 500, family=MONO)
@@ -226,7 +235,7 @@ b += t(720, 556, "terminal colours (config/terminal)", 13, DIM, 500)
 b += f'<rect x="720" y="574" width="320" height="96" rx="8" fill="{WIN}" stroke="{SURF2}"/>' + t(738, 600, "VS Code", 13, FG, 700) + f'<rect x="738" y="614" width="120" height="30" rx="4" fill="{ACC}"/>' + t(798, 634, "Button", 13, WIN, 700, "middle") + f'<rect x="880" y="613" width="2" height="32" fill="{ACC}"/>' + t(895, 634, "cursor", 13, FGD, 500, family=MONO)
 write("preview-presets.svg", svg(W, H, b, d))
 
-# ------------------------------------------------------------------ social preview 1280x640
+# --- social preview 1280x640 · картинка для соцсетей 1280x640 ---
 W, H = 1280, 640
 d, b = wallpaper(W, H, 64)
 b += panel(0, 0, 2560, 0, 0.5, 36)
